@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 28 40% 98%;
+    --foreground: 20 20% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 20 20% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 20% 15%;
+
+    --primary: 355 75% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 45 95% 70%;
+    --secondary-foreground: 20 20% 15%;
+
+    --muted: 30 30% 95%;
+    --muted-foreground: 20 15% 45%;
+
+    --accent: 270 55% 75%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 25% 90%;
+    --input: 30 25% 90%;
+    --ring: 355 75% 65%;
+
+    --radius: 1rem;
+    
+    /* Theme Colors */
+    --theme-pastel-bg: 330 70% 95%;
+    --theme-pastel-accent: 280 60% 75%;
+    --theme-pastel-secondary: 140 50% 85%;
+    
+    --theme-floral-bg: 340 45% 92%;
+    --theme-floral-accent: 340 70% 65%;
+    --theme-floral-secondary: 90 35% 65%;
+    
+    --theme-neon-bg: 320 100% 15%;
+    --theme-neon-accent: 320 100% 60%;
+    --theme-neon-secondary: 180 100% 50%;
+    
+    --theme-cake-bg: 25 50% 90%;
+    --theme-cake-accent: 15 60% 60%;
+    --theme-cake-secondary: 350 75% 70%;
+    
+    --theme-elegant-bg: 45 35% 95%;
+    --theme-elegant-accent: 355 75% 65%;
+    --theme-elegant-secondary: 45 95% 70%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(355 75% 65%) 0%, hsl(340 85% 70%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(45 95% 70%) 0%, hsl(35 90% 65%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(270 55% 75%) 0%, hsl(280 60% 70%) 100%);
+    --gradient-celebration: linear-gradient(135deg, hsl(355 75% 65%) 0%, hsl(45 95% 70%) 50%, hsl(270 55% 75%) 100%);
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(355 75% 65% / 0.15);
+    --shadow-medium: 0 8px 30px -6px hsl(355 75% 65% / 0.25);
+    --shadow-large: 0 20px 50px -12px hsl(355 75% 65% / 0.3);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 1rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 20 25% 8%;
+    --foreground: 28 20% 95%;
+
+    --card: 20 20% 12%;
+    --card-foreground: 28 20% 95%;
+
+    --popover: 20 20% 12%;
+    --popover-foreground: 28 20% 95%;
+
+    --primary: 355 75% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 45 90% 65%;
+    --secondary-foreground: 20 25% 8%;
+
+    --muted: 20 20% 18%;
+    --muted-foreground: 28 15% 60%;
+
+    --accent: 270 55% 70%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 20 20% 20%;
+    --input: 20 20% 20%;
+    --ring: 355 75% 65%;
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .animate-float-delayed {
+    animation: float 3s ease-in-out 1s infinite;
+  }
+  
+  .animate-confetti {
+    animation: confetti 4s ease-in-out infinite;
+  }
+  
+  .animate-sparkle {
+    animation: sparkle 2s ease-in-out infinite;
+  }
+
+  /* Glass morphism utilities */
+  .glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .glass-dark {
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+@keyframes confetti {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
